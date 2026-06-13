@@ -228,7 +228,7 @@ sensor:
   # Hausbatterie SoC → bar (max 350 px) und Charge-Page Label
   - platform: homeassistant
     id: battery_soc
-    entity_id: sensor.evcc_battery_soc
+    entity_id: sensor.waschkuche_wr_battery_soc
     internal: true
     on_value:
       then:
@@ -294,7 +294,7 @@ sensor:
   # PV-Leistung → vertikale Bar (100% = 10 kW; entity reports W)
   - platform: homeassistant
     id: pv_power
-    entity_id: sensor.evcc_pv_power
+    entity_id: sensor.waschkuche_wr_total_pv_power
     internal: true
     on_value:
       then:
@@ -429,7 +429,7 @@ text_sensor:
 
   - platform: homeassistant
     id: ts_daily_pv_energy
-    entity_id: sensor.daily_pv_energy
+    entity_id: sensor.waschkuche_wr_pv_today_energy_generation
     internal: true
     on_value:
       then:
