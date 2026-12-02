@@ -25,7 +25,7 @@ esphome run ha_7zoll_waveshare_esp32-s3-touch.yaml --device /dev/cu.usbmodem<...
 esphome logs ha_7zoll_waveshare_esp32-s3-touch.yaml --device waveshare-esp32s3-7.local
 ```
 
-Aktuelle Geräte-IP: `192.168.1.105`. mDNS-Port-5353-Warnung auf macOS ist harmlos.
+Aktuelle Geräte-IP: **wandert per DHCP** (zuletzt gesehen: `.102` → `.105` → `.100`). Vor jedem Debug-Versuch echte IP per mDNS auflösen: `dns-sd -G v4 waveshare-esp32s3-7.local` — die ESP-MAC ist `dc:b4:d9:1f:c1:60`. Im LAN existieren Geräte mit `bc:24:11:14:96:46` (Proxmox-OUI), die in ARP für mehrere alte IPs auftauchen — nicht damit verwechseln. mDNS-Port-5353-Warnung auf macOS ist harmlos.
 
 ## Architecture
 
@@ -58,6 +58,7 @@ Alles in **`ha_7zoll_waveshare_esp32-s3-touch.yaml`**.
 - Mode/SoC-Labels: y=115
 - Plan-Button: x=10, y=150, w=395, h=70 ("60% bis 7:00")
 - PV-Start-Button: x=10, y=240, w=395, h=70
+- Di–Do-Ladeplan: `btn_plan_di_do` x=10, y=325, w=295, h=70 + angedockter Vorklima-Button `btn_klima_di_do` x=310, w=95 (disabled solange Plan aus) — Details siehe MAtouch-CLAUDE.md
 - Horizontale Fill-Bars: 11 kW → 395 px, 1-Phasen-Marker bei x=139 (= 3.6 kW × 395 / 11 + x_offset 10)
 - EV-Tabelle: x=420, y=35, w=370, h=370 — **montserrat_22 / _22_ext** Werte, montserrat_14 Labels (kompakter als Solar-Tabelle wegen 9 Zeilen)
 

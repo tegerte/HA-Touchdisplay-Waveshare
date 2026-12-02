@@ -93,6 +93,14 @@ Zusätzlich vom inytar-Package bereitgestellt:
 
 ## Build & Flash
 
+Flashen per OTA (Standardweg, aus jedem Verzeichnis):
+
+```bash
+cd ~/programming/ESP32/ESPhome/ha_7zoll_waveshare_esp32-s3-touch && esphome run ha_7zoll_waveshare_esp32-s3-touch.yaml --device waveshare-esp32s3-7.local
+```
+
+Weitere Befehle:
+
 ```bash
 # Validieren
 esphome config ha_7zoll_waveshare_esp32-s3-touch.yaml

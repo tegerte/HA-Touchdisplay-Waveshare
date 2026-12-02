@@ -137,6 +137,8 @@ font:
       "\U000F0079", # mdi-battery (Hausbatterie)
       "\U000F059C", # mdi-weather-sunset-down (Sonnenuntergang)
       "\U000F05F1", # mdi-ev-plug (Ladeleistung)
+      "\U000F0E8E", # mdi-calendar-sync (Ladeplan Di-Do)
+      "\U000F0FA6", # mdi-car-seat-heater (Vorklima)
     ]
 
   # Tiny MDI icons for info-table rows
@@ -342,6 +344,35 @@ sensor:
 #  Home Assistant binary sensors
 #######################################################################
 binary_sensor:
+  # Di–Do-Ladeplan (HA-Automation evcc_ladeplan_di_do_45_setzen) → Hauptbutton;
+  # Vorklima-Button ist nur bedienbar, wenn der Ladeplan an ist
+  - platform: homeassistant
+    id: ha_ladeplan_di_do
+    entity_id: input_boolean.ladeplan_di_do_45
+    publish_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: btn_plan_di_do
+            state:
+              checked: !lambda 'return x;'
+        - lvgl.widget.update:
+            id: btn_klima_di_do
+            state:
+              disabled: !lambda 'return !x;'
+
+  # Option Vorklimatisierung 07:20 (nur zusammen mit Ladeplan wirksam)
+  - platform: homeassistant
+    id: ha_vorklima_di_do
+    entity_id: input_boolean.vorklimatisierung_di_do_07_20
+    publish_initial_state: true
+    on_state:
+      then:
+        - lvgl.widget.update:
+            id: btn_klima_di_do
+            state:
+              checked: !lambda 'return x;'
+
   - platform: homeassistant
     id: evcc_ladeplan_aktiv
     entity_id: input_boolean.evcc_ladeplan_aktiv
@@ -1426,6 +1457,91 @@ lvgl:
             width: 0
             height: 8
             bg_color: 0xFF9500
+            bg_opa: COVER
+            border_width: 0
+            radius: 0
+
+###  -------------------------------------------------------------------------------------------
+###  -------------------   Ladeplan Di-Do 45 % bis 7:20 + Vorklima (Option)   -------------------
+###  -------------------------------------------------------------------------------------------
+        # Hauptschalter: toggelt input_boolean.ladeplan_di_do_45 (grün = an).
+        # Rechts angedockt die Option Vorklimatisierung: nur bedienbar, wenn der Plan an ist
+        # (disabled = ausgegraut), amber = an. Zustände kommen per binary_sensor aus HA.
+        - button:
+            id: btn_plan_di_do
+            x: 10
+            y: 325
+            width: 295
+            height: 70
+            checkable: true
+            bg_opa: COVER
+            radius: 8
+            checked:
+              bg_color: 0x00AA00
+              bg_grad_color: 0x007A00
+              border_color: 0x00AA00
+              text_color: 0xFFFFFF
+              bg_opa: COVER
+            widgets:
+              - label:
+                  align: LEFT_MID
+                  x: 10
+                  text_font: icons_30
+                  text: "\U000F0E8E"   # mdi-calendar-sync
+              - label:
+                  text: "Di-Do 45% bis 7:20"
+                  align: CENTER
+                  x: 16
+                  text_font: montserrat_20
+            on_short_click:
+              - homeassistant.action:
+                  action: input_boolean.toggle
+                  data:
+                    entity_id: input_boolean.ladeplan_di_do_45
+        - button:
+            id: btn_klima_di_do
+            x: 310
+            y: 325
+            width: 95
+            height: 70
+            checkable: true
+            bg_opa: COVER
+            radius: 8
+            checked:
+              bg_color: 0xD89A00
+              bg_grad_color: 0x8A5F00
+              border_color: 0xF0B000
+              text_color: 0xFFFFFF
+              bg_opa: COVER
+            disabled:
+              bg_color: 0x2A3038
+              bg_grad_color: 0x23282F
+              border_color: 0x3A4048
+              text_color: 0x5C6470
+              bg_opa: COVER
+            widgets:
+              - label:
+                  align: TOP_MID
+                  y: 2
+                  text_font: icons_30
+                  text: "\U000F0FA6"   # mdi-car-seat-heater
+              - label:
+                  align: BOTTOM_MID
+                  y: -2
+                  text: "+ Klima"
+                  text_font: montserrat_16
+            on_short_click:
+              - homeassistant.action:
+                  action: input_boolean.toggle
+                  data:
+                    entity_id: input_boolean.vorklimatisierung_di_do_07_20
+        # Verbindungssteg zwischen Plan und Option (zeigt die Abhängigkeit)
+        - obj:
+            x: 305
+            y: 357
+            width: 5
+            height: 6
+            bg_color: 0x3A4048
             bg_opa: COVER
             border_width: 0
             radius: 0
